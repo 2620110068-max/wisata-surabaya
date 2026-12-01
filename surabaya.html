@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Konfigurasi viewport agar tata letak responsif di ponsel, tablet, maupun desktop -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jelajah 16 Destinasi Surabaya — Panduan Wisata Kota Pahlawan</title>
+
+  <!-- Memuat Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Memuat tipografi Inter dan Plus Jakarta Sans untuk keterbacaan modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Konfigurasi tema kustom untuk nuansa Kota Pahlawan -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            krem: {
+              50: '#FDFBF7',
+              100: '#F8F3EA',
+              200: '#EFE6D5',
+              300: '#E2D4BC',
+            },
+            bata: {
+              400: '#D46A4E',
+              500: '#C2593F',
+              600: '#A6452E',
+              700: '#853421',
+            },
+            laut: {
+              400: '#2E8B9E',
+              500: '#1D6F82',
+              600: '#145564',
+              700: '#0E3E4A',
+            },
+            emas: {
+              300: '#F2CA7E',
+              400: '#E5B454',
+              500: '#C9932B',
+            },
+            arang: '#1E242B',
+            abu: '#55606D',
+          },
+          boxShadow: {
+            lembut: '0 10px 30px -10px rgba(30, 36, 43, 0.08)',
+            kartu: '0 14px 32px -12px rgba(166, 69, 46, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Gaya dasar dan transisi halus */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #FDFBF7;
+      color: #1E242B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Motif geometris halus berinspirasikan ornamen bata & ombak pesisir */
+    .pola-hero {
+      background-color: #F8F3EA;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(194, 89, 63, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(29, 111, 130, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 65% 85%, rgba(229, 180, 84, 0.14) 0%, transparent 40%);
+    }
+
+    /* Animasi muncul halus untuk modal */
+    @keyframes modalMasuk {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animasi-modal {
+      animation: modalMasuk 0.24s ease-out forwards;
+    }
+
+    /* Kustomisasi scrollbar halus pada panel itinerary */
+    .scroll-halus::-webkit-scrollbar {
+      width: 6px;
+    }
+    .scroll-halus::-webkit-scrollbar-track {
+      background: #F8F3EA;
+      border-radius: 9999px;
+    }
+    .scroll-halus::-webkit-scrollbar-thumb {
+      background: #D8C9B0;
+      border-radius: 9999px;
+    }
+    .scroll-halus::-webkit-scrollbar-thumb:hover {
+      background: #C2593F;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-krem-50 text-arang selection:bg-bata-500 selection:text-white">
+
+  <!-- ==================== HEADER / NAVIGASI ATAS ==================== -->
+  <header class="sticky top-0 z-30 bg-krem-50/90 backdrop-blur-md border-b border-krem-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- Logo & Identitas Situs -->
+      <a href="#" class="flex items-center gap-3 min-w-0 group">
+        <div class="w-10 h-10 rounded-2xl bg-bata-600 text-krem-50 flex items-center justify-center shadow-sm group-hover:bg-bata-700 transition-colors shrink-0">
+          <!-- Ikon Kompas / Sura & Baya Minimalis -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <span class="font-display font-bold text-sm sm:text-base text-arang tracking-tight block truncate">
+            Jelajah 16 Destinasi Surabaya
+          </span>
+          <span class="text-[11px] sm:text-xs text-abu block truncate">
+            Panduan Interaktif Kota Pahlawan
+          </span>
+        </div>
+      </a>
+
+      <!-- Aksi Cepat: Buka Daftar Rencana Perjalanan -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="#daftar-destinasi" class="hidden md:inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-medium text-abu hover:text-bata-600 hover:bg-krem-100 transition-colors">
+          16 Destinasi
+        </a>
+        <button
+          id="tombolBukaItinerary"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-laut-600 hover:bg-laut-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer"
+          aria-label="Buka Rencana Perjalanan Saya"
+        >
+          <svg class="w-4 h-4 text-emas-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>Rencana Saya</span>
+          <span
+            id="badgeJumlahItinerary"
+            class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-emas-400 text-arang text-xs font-bold"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="pola-hero border-b border-krem-200 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Kolom Kiri: Narasi & Tombol Eksplorasi -->
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-krem-50 border border-krem-300 text-bata-700 text-xs sm:text-sm font-semibold shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-bata-500"></span>
+            <span>Pesona Sejarah, Ruang Hijau &amp; Pesisir Timur Jawa</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-arang leading-[1.14] tracking-tight">
+            Jelajah <span class="text-bata-600">16 Destinasi</span> Surabaya yang Penuh Cerita
+          </h1>
+
+          <p class="text-abu text-base sm:text-lg leading-relaxed max-w-2xl">
+            Dari jejak perjuangan di Tugu Pahlawan, keteduhan taman kota, kemegahan masjid bersejarah, hingga semilir angin pesisir Kenjeran—susun rencana perjalanan Surabaya Anda secara praktis dalam satu halaman.
+          </p>
+
+          <!-- Tombol Aksi Utama -->
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+            <a
+              href="#daftar-destinasi"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-bata-600 hover:bg-bata-700 active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-kartu transition-all"
+            >
+              <span>Mulai Eksplorasi</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+
+            <button
+              id="tombolHeroItinerary"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-krem-50 hover:bg-krem-200 text-arang border border-krem-300 font-semibold text-sm sm:text-base transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-laut-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+              <span>Lihat Rencana Perjalanan</span>
+            </button>
+          </div>
+
+          <!-- Statistik Ringkas -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-3">
+            <div class="bg-krem-50/90 border border-krem-200 rounded-2xl p-3.5 sm:p-4 shadow-2xs">
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-bata-600">16</p>
+              <p class="text-xs sm:text-sm text-abu font-medium mt-0.5">Destinasi Pilihan</p>
+            </div>
+            <div class="bg-krem-50/90 border border-krem-200 rounded-2xl p-3.5 sm:p-4 shadow-2xs">
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-laut-600">4</p>
+              <p class="text-xs sm:text-sm text-abu font-medium mt-0.5">Rumpun Kategori</p>
+            </div>
+            <div class="bg-krem-50/90 border border-krem-200 rounded-2xl p-3.5 sm:p-4 shadow-2xs">
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-emas-500">14+</p>
+              <p class="text-xs sm:text-sm text-abu font-medium mt-0.5">Kecamatan Kota</p>
+            </div>
+            <div class="bg-krem-50/90 border border-krem-200 rounded-2xl p-3.5 sm:p-4 shadow-2xs">
+              <p id="statRencanaHero" class="font-display font-extrabold text-xl sm:text-2xl text-arang">0</p>
+              <p class="text-xs sm:text-sm text-abu font-medium mt-0.5">Tersimpan di Rencana</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Kartu Ilustrasi Artistik Kota Pahlawan -->
+        <div class="lg:col-span-5">
+          <div class="bg-krem-50 border border-krem-200 rounded-3xl p-4 sm:p-5 shadow-lembut">
+            <div class="rounded-2xl overflow-hidden border border-krem-200 bg-krem-100">
+              <!-- Ilustrasi SVG Panorama Surabaya: Tugu Pahlawan, Kubah & Ombak Pesisir -->
+              <svg viewBox="0 0 600 380" class="w-full h-auto block" role="img" aria-label="Ilustrasi panorama hangat Kota Surabaya dengan siluet monumen, kubah masjid, dan ombak pesisir">
+                <defs>
+                  <linearGradient id="langitSenja" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FDFBF7" />
+                    <stop offset="65%" stop-color="#F7E8D0" />
+                    <stop offset="100%" stop-color="#EFC69B" />
+                  </linearGradient>
+                  <linearGradient id="lautSurabaya" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#1D6F82" />
+                    <stop offset="55%" stop-color="#2E8B9E" />
+                    <stop offset="100%" stop-color="#145564" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Langit Hangat -->
+                <rect width="600" height="270" fill="url(#langitSenja)" />
+
+                <!-- Matahari / Aksen Emas Lembut -->
+                <circle cx="465" cy="105" r="52" fill="#E5B454" opacity="0.35" />
+                <circle cx="465" cy="105" r="34" fill="#E5B454" opacity="0.7" />
+
+                <!-- Awan Dekoratif Halus -->
+                <path d="M85 95 Q105 72 135 84 Q158 70 182 92 Q198 102 182 112 L92 112 Q72 108 85 95 Z" fill="#FFFFFF" opacity="0.75" />
+                <path d="M310 68 Q326 52 348 60 Q366 52 380 68 L315 68 Z" fill="#FFFFFF" opacity="0.65" />
+
+                <!-- Siluet Kota Latar Belakang -->
+                <path d="M0 245 L55 245 L55 198 L95 198 L95 225 L145 225 L145 182 L185 182 L185 245 L390 245 L390 205 L435 205 L435 228 L495 228 L495 190 L545 190 L545 220 L600 220 L600 270 L0 270 Z" fill="#E3D4BE" opacity="0.7" />
+
+                <!-- Kubah Bergaya Religi / Ikonik di Sebelah Kanan -->
+                <path d="M415 245 C415 192, 495 192, 495 245 Z" fill="#1D6F82" opacity="0.88" />
+                <line x1="455" y1="184" x2="455" y2="202" stroke="#C9932B" stroke-width="3" stroke-linecap="round" />
+                <circle cx="455" cy="182" r="3.5" fill="#C9932B" />
+
+                <!-- Siluet Tugu / Monumen Bergaya Terracotta di Tengah -->
+                <rect x="278" y="222" width="44" height="24" rx="3" fill="#C2593F" />
+                <polygon points="287,222 313,222 305,112 295,112" fill="#A6452E" />
+                <polygon points="295,112 305,112 300,88" fill="#E5B454" />
+                <!-- Garis aksen emas pada monumen -->
+                <line x1="291" y1="186" x2="309" y2="186" stroke="#F2CA7E" stroke-width="2" />
+                <line x1="293" y1="152" x2="307" y2="152" stroke="#F2CA7E" stroke-width="2" />
+
+                <!-- Rimbun Pepohonan Ruang Hijau di Kiri -->
+                <circle cx="95" cy="242" r="24" fill="#3C7A63" opacity="0.85" />
+                <circle cx="122" cy="245" r="19" fill="#4D8F76" opacity="0.85" />
+                <circle cx="68" cy="246" r="17" fill="#2E634F" opacity="0.85" />
+
+                <!-- Perairan Pesisir Surabaya -->
+                <rect y="268" width="600" height="112" fill="url(#lautSurabaya)" />
+
+                <!-- Garis Ombak Halus -->
+                <path d="M0 292 Q75 282 150 292 T300 292 T450 292 T600 292" fill="none" stroke="#A7DCE8" stroke-width="2.5" opacity="0.55" />
+                <path d="M0 322 Q90 312 180 322 T360 322 T540 322 T600 322" fill="none" stroke="#F2CA7E" stroke-width="2" opacity="0.45" />
+                <path d="M0 350 Q80 342 160 350 T320 350 T480 350 T600 350" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.3" />
+
+                <!-- Perahu Nelayan / Layar Kecil di Pesisir -->
+                <polygon points="155,274 178,274 174,282 159,282" fill="#C2593F" />
+                <line x1="167" y1="254" x2="167" y2="274" stroke="#FDFBF7" stroke-width="2" />
+                <polygon points="168,256 184,270 168,270" fill="#FDFBF7" opacity="0.9" />
+              </svg>
+            </div>
+
+            <!-- Keterangan Singkat di Bawah Ilustrasi -->
+            <div class="pt-4 px-1 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-bata-600">Kota Pahlawan • Jawa Timur</p>
+                <p class="text-sm font-semibold text-arang mt-0.5">Sejarah Heroik, Taman Asri &amp; Pesona Pesisir</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emas-300/45 text-arang text-xs font-semibold shrink-0">
+                16 Lokasi
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KONTEN UTAMA: FILTER, PENCARIAN & GRID 16 DESTINASI ==================== -->
+  <main id="daftar-destinasi" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- Judul Bagian & Ringkasan Hasil -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+      <div>
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-bata-600">
+          Direktori Wisata Terkurasi
+        </span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-arang mt-1">
+          16 Destinasi Unggulan di Surabaya
+        </h2>
+      </div>
+      <p id="infoJumlahTampil" class="text-sm text-abu font-medium">
+        Menampilkan <span class="font-bold text-arang">16</span> dari <span class="font-bold text-arang">16</span> destinasi
+      </p>
+    </div>
+
+    <!-- Bilah Pencarian & Filter Kategori -->
+    <div class="bg-krem-100 border border-krem-200 rounded-3xl p-4 sm:p-5 mb-8 shadow-2xs space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Input Pencarian Nama / Kecamatan / Kata Kunci -->
+        <div class="relative w-full lg:max-w-md">
+          <label for="inputPencarian" class="sr-only">Cari nama destinasi atau kecamatan</label>
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-abu pointer-events-none">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </span>
+          <input
+            id="inputPencarian"
+            type="search"
+            placeholder="Cari nama destinasi atau kecamatan (mis. Kenjeran, Gubeng)..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-krem-50 border border-krem-300 focus:border-bata-500 focus:ring-2 focus:ring-bata-500/20 outline-none text-sm text-arang placeholder:text-abu/75 transition-all"
+          />
+          <button
+            id="tombolHapusCari"
+            type="button"
+            title="Bersihkan pencarian"
+            class="hidden absolute inset-y-0 right-2.5 items-center justify-center w-7 h-7 my-auto rounded-full text-abu hover:text-arang hover:bg-krem-200 transition-colors cursor-pointer"
+            aria-label="Bersihkan pencarian"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Tombol Filter Kategori -->
+        <div id="wadahFilterKategori" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="group" aria-label="Filter kategori destinasi">
+          <button
+            type="button"
+            data-kategori="Semua"
+            class="tombol-kategori px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-bata-600 text-white shadow-xs transition-all cursor-pointer"
+          >
+            Semua
+          </button>
+          <button
+            type="button"
+            data-kategori="Sejarah & Budaya"
+            class="tombol-kategori px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-krem-50 text-abu hover:text-arang border border-krem-300 transition-all cursor-pointer"
+          >
+            Sejarah &amp; Budaya
+          </button>
+          <button
+            type="button"
+            data-kategori="Alam & Ruang Hijau"
+            class="tombol-kategori px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-krem-50 text-abu hover:text-arang border border-krem-300 transition-all cursor-pointer"
+          >
+            Alam &amp; Ruang Hijau
+          </button>
+          <button
+            type="button"
+            data-kategori="Religi & Ikonik"
+            class="tombol-kategori px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-krem-50 text-abu hover:text-arang border border-krem-300 transition-all cursor-pointer"
+          >
+            Religi &amp; Ikonik
+          </button>
+          <button
+            type="button"
+            data-kategori="Hiburan & Pesisir"
+            class="tombol-kategori px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-krem-50 text-abu hover:text-arang border border-krem-300 transition-all cursor-pointer"
+          >
+            Hiburan &amp; Pesisir
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid 16 Kartu Destinasi -->
+    <div id="gridDestinasi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+      <!-- Kartu destinasi dirender secara dinamis oleh JavaScript -->
+    </div>
+
+    <!-- Tampilan Kosong Jika Pencarian / Filter Tidak Menemukan Hasil -->
+    <div id="statusKosong" class="hidden bg-krem-100 border border-krem-200 rounded-3xl p-10 text-center my-8">
+      <div class="w-14 h-14 rounded-2xl bg-bata-500/15 text-bata-600 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </div>
+      <h3 class="font-display font-bold text-lg text-arang">Destinasi Tidak Ditemukan</h3>
+      <p class="text-sm text-abu mt-1 max-w-md mx-auto">
+        Coba gunakan kata kunci nama tempat atau kecamatan yang berbeda, atau reset filter kategori.
+      </p>
+      <button
+        id="tombolResetFilter"
+        type="button"
+        class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bata-600 hover:bg-bata-700 text-white text-sm font-semibold transition-colors cursor-pointer"
+      >
+        Tampilkan Semua 16 Destinasi
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-krem-100 border-t border-krem-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display font-bold text-sm text-arang">Jelajah 16 Destinasi Surabaya</p>
+        <p class="text-xs text-abu mt-0.5">
+          Informasi jam operasional dan tarif bersifat panduan umum—periksa jadwal resmi saat hari kunjungan.
+        </p>
+      </div>
+      <p class="text-xs font-medium text-abu">
+        Kota Pahlawan • Dibuat dengan nuansa hangat pesisir &amp; budaya
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DETAIL DESTINASI ==================== -->
+  <div
+    id="modalDetail"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-arang/60 backdrop-blur-xs overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="judulModalDetail"
+  >
+    <div class="animasi-modal bg-krem-50 border border-krem-200 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl my-auto">
+      <!-- Bagian Atas: Ilustrasi SVG + Tombol Tutup -->
+      <div class="relative bg-krem-100 border-b border-krem-200">
+        <div id="ilustrasiModalDetail" class="w-full h-48 sm:h-56 overflow-hidden"></div>
+
+        <!-- Nomor Urut & Kategori -->
+        <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+          <span id="nomorModalDetail" class="px-3 py-1 rounded-full bg-arang/85 text-krem-50 text-xs font-bold tracking-wide">
+            #01
+          </span>
+          <span id="kategoriModalDetail" class="px-3 py-1 rounded-full bg-krem-50/95 text-bata-700 border border-krem-300 text-xs font-semibold shadow-2xs">
+            Sejarah &amp; Budaya
+          </span>
+        </div>
+
+        <!-- Tombol Tutup Modal -->
+        <button
+          id="tombolTutupModal"
+          type="button"
+          class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-krem-50/95 hover:bg-white text-arang border border-krem-300 flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+          aria-label="Tutup detail destinasi"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Konten Detail Destinasi -->
+      <div class="p-5 sm:p-7 space-y-5 max-h-[68vh] overflow-y-auto scroll-halus">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+          <div>
+            <h3 id="judulModalDetail" class="font-display font-extrabold text-xl sm:text-2xl text-arang">
+              Nama Destinasi
+            </h3>
+            <p id="lokasiModalDetail" class="text-sm text-abu font-medium flex items-center gap-1.5 mt-1">
+              <svg class="w-4 h-4 text-bata-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Kecamatan Surabaya</span>
+            </p>
+          </div>
+
+          <span id="statusTiketModalDetail" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold shrink-0 self-start">
+            Gratis
+          </span>
+        </div>
+
+        <!-- Ringkasan Info: Jam / Waktu Terbaik & Perkiraan Biaya -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-krem-100 border border-krem-200 rounded-2xl p-3.5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-abu">Jam &amp; Waktu Terbaik</p>
+            <p id="waktuModalDetail" class="text-sm font-semibold text-arang mt-1"></p>
+          </div>
+          <div class="bg-krem-100 border border-krem-200 rounded-2xl p-3.5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-abu">Perkiraan Biaya / Tiket</p>
+            <p id="biayaModalDetail" class="text-sm font-semibold text-laut-700 mt-1"></p>
+          </div>
+        </div>
+
+        <!-- Cerita Sejarah & Daya Tarik -->
+        <div class="space-y-1.5">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-bata-700">
+            Cerita Sejarah &amp; Daya Tarik
+          </h4>
+          <p id="ceritaModalDetail" class="text-sm sm:text-base text-arang/90 leading-relaxed"></p>
+        </div>
+
+        <!-- Tips Kunjungan -->
+        <div class="bg-emas-300/20 border border-emas-400/50 rounded-2xl p-4 space-y-1">
+          <h4 class="font-display font-bold text-sm text-arang flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emas-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>Tips Kunjungan</span>
+          </h4>
+          <p id="tipsModalDetail" class="text-sm text-arang/85 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Footer Modal: Simpan ke Rencana Perjalanan Saya -->
+      <div class="px-5 sm:px-7 py-4 bg-krem-100 border-t border-krem-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button
+          id="tombolBukaItineraryDariModal"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold text-laut-700 hover:bg-krem-200 transition-colors cursor-pointer text-center"
+        >
+          Lihat Daftar Rencana
+        </button>
+
+        <button
+          id="tombolSimpanItinerary"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-bata-600 hover:bg-bata-700 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+        >
+          <svg id="ikonTombolSimpan" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span id="teksTombolSimpan">Simpan ke Rencana Perjalanan Saya</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER / PANEL RENCANA PERJALANAN SAYA (ITINERARY) ==================== -->
+  <div
+    id="backdropItinerary"
+    class="fixed inset-0 z-40 hidden bg-arang/50 backdrop-blur-xs transition-opacity"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="panelItinerary"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-krem-50 border-l border-krem-200 shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="judulPanelItinerary"
+  >
+    <!-- Header Panel Itinerary -->
+    <div class="px-5 py-4 bg-krem-100 border-b border-krem-200 flex items-center justify-between gap-3">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-laut-600">Itinerary Interaktif</span>
+        <h2 id="judulPanelItinerary" class="font-display font-bold text-lg text-arang">
+          Rencana Perjalanan Saya
+        </h2>
+      </div>
+      <button
+        id="tombolTutupItinerary"
+        type="button"
+        class="w-9 h-9 rounded-full bg-krem-50 hover:bg-krem-200 text-arang border border-krem-300 flex items-center justify-center transition-colors cursor-pointer"
+        aria-label="Tutup panel rencana perjalanan"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Ringkasan Singkat Rencana -->
+    <div class="px-5 py-3 bg-laut-600/10 border-b border-krem-200 flex items-center justify-between text-xs sm:text-sm">
+      <span class="text-arang font-medium">
+        Total destinasi dipilih: <strong id="jumlahItemItinerary" class="text-laut-700 font-bold">0</strong>
+      </span>
+      <button
+        id="tombolKosongkanItinerary"
+        type="button"
+        class="hidden text-bata-600 hover:text-bata-700 font-semibold underline underline-offset-2 cursor-pointer"
+      >
+        Kosongkan semua
+      </button>
+    </div>
+
+    <!-- Daftar Destinasi Tersimpan -->
+    <div id="daftarItemItinerary" class="flex-1 overflow-y-auto scroll-halus p-5 space-y-3">
+      <!-- Diperbarui secara dinamis oleh JavaScript -->
+    </div>
+
+    <!-- Footer Panel Itinerary -->
+    <div class="p-5 bg-krem-100 border-t border-krem-200 space-y-2.5">
+      <button
+        id="tombolSalinItinerary"
+        type="button"
+        class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-laut-600 hover:bg-laut-700 disabled:opacity-45 disabled:pointer-events-none text-white text-sm font-semibold transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        <span>Salin Ringkasan Rencana</span>
+      </button>
+      <p id="statusSalinItinerary" class="text-center text-xs text-laut-700 font-medium min-h-4"></p>
+    </div>
+  </aside>
+
+  <!-- Notifikasi Toast Melayang (Tanpa alert()) -->
+  <div
+    id="toastNotifikasi"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-2.5 rounded-2xl bg-arang text-krem-50 text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 max-w-[90vw]"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2 h-2 rounded-full bg-emas-400 shrink-0"></span>
+    <span id="teksToast">Pesan notifikasi</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APLIKASI ==================== -->
+  <script>
+    /**
+     * Data 16 Destinasi Unggulan di Kota Surabaya.
+     * Setiap item memuat informasi lengkap untuk kartu, modal detail, dan itinerary.
+     */
+    const DESTINASI_SURABAYA = [
+      {
+        id: 'dest-01',
+        nomor: '01',
+        nama: 'Tugu Pahlawan & Museum 10 Nopember',
+        kategori: 'Sejarah & Budaya',
+        kecamatan: 'Bubutan',
+        ringkasan: 'Monumen ikonik setinggi 41,15 meter dan museum bawah tanah yang mengenang Pertempuran Surabaya.',
+        waktuTerbaik: '08.00 – 11.00 WIB atau 15.30 – 17.30 WIB',
+        statusTiket: 'Bertiket',
+        biaya: 'Rp5.000 – Rp10.000 per orang (tarif umum terjangkau)',
+        cerita: 'Berdiri megah di bekas lokasi Gedung Kempetai masa kolonial, Tugu Pahlawan melambangkan semangat arek-arek Suroboyo mempertahankan kemerdekaan pada 10 Nopember 1945. Di bawah pelataran terdapat museum yang menyimpan koleksi artefak, diorama, serta rekaman suara perjuangan.',
+        tips: 'Datang pada pagi hari untuk suasana taman yang teduh dan foto arsitektur yang lebih leluasa sebelum siang terik.',
+        temaIlustrasi: 'monumen'
+      },
+      {
+        id: 'dest-02',
+        nomor: '02',
+        nama: 'Kawasan Kota Lama Surabaya',
+        kategori: 'Sejarah & Budaya',
+        kecamatan: 'Pabean Cantikan & Kremboong',
+        ringkasan: 'Koridor bangunan bersejarah bergaya kolonial, Tionghoa, dan Arab dengan tata jalan yang direvitalisasi.',
+        waktuTerbaik: '16.00 – 20.30 WIB (sore hingga malam lampu menyala)',
+        statusTiket: 'Gratis',
+        biaya: 'Gratis masuk kawasan; biaya tambahan untuk museum atau kuliner',
+        cerita: 'Kawasan ini menjadi saksi perjalanan Surabaya sebagai bandar niaga penting sejak berabad lalu. Deretan fasad klasik, bangunan kantor dagang lama, serta gang bersejarah di sekitarnya menghadirkan nuansa masa lalu yang hidup di tengah kota modern.',
+        tips: 'Gunakan alas kaki yang nyaman untuk berjalan kaki menyusuri titik-titik bangunan bersejarah dan siapkan payung lipat saat musim hujan.',
+        temaIlustrasi: 'kota-lama'
+      },
+      {
+        id: 'dest-03',
+        nomor: '03',
+        nama: 'House of Sampoerna',
+        kategori: 'Sejarah & Budaya',
+        kecamatan: 'Pabean Cantikan',
+        ringkasan: 'Kompleks bangunan bergaya Belanda tahun 1864 yang memadukan museum sejarah tembakau dan galeri seni.',
+        waktuTerbaik: '09.00 – 16.00 WIB',
+        statusTiket: 'Gratis',
+        biaya: 'Gratis kunjungan museum dan galeri',
+        cerita: 'Dengan pilar-pilar putih tinggi dan arsitektur kolonial yang terawat, House of Sampoerna menyimpan kisah perjalanan industri kretek lokal serta ruang pamer seni rupa kontemporer yang kerap berganti temanya.',
+        tips: 'Perhatikan aturan berpakaian rapi dan ketenangan di area pameran dalam ruangan serta galeri seni.',
+        temaIlustrasi: 'kolonial'
+      },
+      {
+        id: 'dest-04',
+        nomor: '04',
+        nama: 'Gedung Siola (Museum Surabaya)',
+        kategori: 'Sejarah & Budaya',
+        kecamatan: 'Genteng',
+        ringkasan: 'Bangunan ikonik di Jalan Tunjungan yang menyimpan perjalanan sejarah pemerintahan dan tokoh Surabaya.',
+        waktuTerbaik: '09.00 – 15.00 WIB (hari kerja / sesuai jadwal buka)',
+        statusTiket: 'Gratis',
+        biaya: 'Gratis (pendaftaran pengunjung di lokasi)',
+        cerita: 'Gedung Siola memiliki sejarah panjang sejak era pusat perbelanjaan klasik sebelum menjadi ruang publik dan Museum Surabaya. Di dalamnya tersimpan koleksi benda bersejarah, foto perkembangan kota, serta kisah perjalanan Kota Pahlawan.',
+        tips: 'Padukan kunjungan ke Siola dengan berjalan santai di sepanjang Jalan Tunjungan pada sore hari.',
+        temaIlustrasi: 'museum'
+      },
+      {
+        id: 'dest-05',
+        nomor: '05',
+        nama: 'Taman Bungkul',
+        kategori: 'Alam & Ruang Hijau',
+        kecamatan: 'Wonokromo',
+        ringkasan: 'Ruang terbuka hijau populer di pusat kota dengan pepohonan rindang, jalur pejalan kaki, dan sentra kuliner.',
+        waktuTerbaik: '06.00 – 09.00 WIB atau 16.00 – 21.00 WIB',
+        statusTiket: 'Gratis',
+        biaya: 'Gratis masuk taman; biaya sesuai kuliner yang dibeli',
+        cerita: 'Terletak di jantung Jalan Raya Darmo, Taman Bungkul menjadi ruang interaksi warga lintas usia. Rindangnya tajuk pepohonan tua memberikan keteduhan alami yang menjadi ciri khas ruang publik ramah keluarga di Surabaya.',
+        tips: 'Sangat pas untuk olahraga pagi di akhir pekan atau bersantai sore sambil mencicipi jajanan khas sekitar.',
+        temaIlustrasi: 'taman'
+      },
+      {
+        id: 'dest-06',
+        nomor: '06',
+        nama: 'Hutan Bambu & Taman Harmoni Keputih',
+        kategori: 'Alam & Ruang Hijau',
+        kecamatan: 'Sukolilo',
+        ringkasan: 'Hamparan rumpun bambu tinggi dan taman bunga warna-warni yang asri di kawasan Surabaya Timur.',
+        waktuTerbaik: '07.00 – 10.00 WIB atau 15.30 – 17.30 WIB',
+        statusTiket: 'Gratis',
+        biaya: 'Gratis masuk area taman',
+        cerita: 'Berada di sisi timur kota, kawasan ini menyatukan keteduhan lorong bambu dengan hamparan taman tematik yang tertata rapi. Suasana hijau yang lapang menjadikannya lokasi favorit untuk jalan santai dan fotografi alam.',
+        tips: 'Datang sebelum pukul 09.30 pagi agar cahaya matahari menembus sela-sela bambu dengan lembut dan udara masih sejuk.',
+        temaIlustrasi: 'bambu'
+      },
+      {
+        id: 'dest-07',
+        nomor: '07',
+        nama: 'Kebun Bibit Wonorejo',
+        kategori: 'Alam & Ruang Hijau',
+        kecamatan: 'Rungkut',
+        ringkasan: 'Taman kota luas dengan danau tenang, jalur joging, dan koleksi tanaman peneduh di Surabaya Timur.',
+        waktuTerbaik: '06.30 – 10.00 WIB atau 16.00 – 17.30 WIB',
+        statusTiket: 'Gratis',
+        biaya: 'Gratis masuk kawasan',
+        cerita: 'Awalnya berfungsi sebagai pusat pembibitan tanaman kota, Kebun Bibit Wonorejo berkembang menjadi ruang hijau yang teduh dengan danau buatan dan lintasan santai yang nyaman bagi keluarga.',
+        tips: 'Bawa botol minum sendiri dan kenakan topi ringan bila beraktivitas menjelang siang.',
+        temaIlustrasi: 'danau'
+      },
+      {
+        id: 'dest-08',
+        nomor: '08',
+        nama: 'Ekowisata Mangrove Wonorejo',
+        kategori: 'Alam & Ruang Hijau',
+        kecamatan: 'Rungkut',
+        ringkasan: 'Kawasan konservasi hutan bakau di pesisir timur dengan jalur papan kayu dan wisata perahu menyusuri muara.',
+        waktuTerbaik: '07.30 – 10.30 WIB atau 15.00 – 17.00 WIB',
+        statusTiket: 'Bertiket',
+        biaya: 'Tiket masuk & paket perahu mulai Rp10.000 – Rp35.000-an',
+        cerita: 'Ekowisata Mangrove Wonorejo berperan penting menjaga ekosistem pesisir timur Surabaya sekaligus menjadi sarana edukasi lingkungan. Pengunjung dapat menyusuri jalur kayu di tengah rimbun bakau atau naik perahu menuju muara.',
+        tips: 'Gunakan tabir surya dan sepatu yang nyaman untuk berjalan di atas jalur papan kayu.',
+        temaIlustrasi: 'mangrove'
+      },
+      {
+        id: 'dest-09',
+        nomor: '09',
+        nama: 'Masjid Nasional Al-Akbar Surabaya',
+        kategori: 'Religi & Ikonik',
+        kecamatan: 'Jambangan',
+        ringkasan: 'Masjid megah berkubah biru-hijau dengan menara tinggi dan menara pandang untuk melihat panorama kota.',
+        waktuTerbaik: 'Pagi hari setelah Subuh/Duha atau menjelang Ashar hingga malam',
+        statusTiket: 'Gratis',
+        biaya: 'Gratis masuk masjid; biaya terpisah bila naik menara pandang',
+        cerita: 'Sebagai salah satu masjid terbesar di Indonesia, Masjid Nasional Al-Akbar menampilkan arsitektur modern yang berpadu dengan ornamen islami dan pelataran luas yang menenangkan. Menara pandangnya menawarkan sudut pandang luas ke arah selatan dan barat Surabaya.',
+        tips: 'Kenakan busana sopan dan tertutup serta sesuaikan waktu kunjungan dengan jadwal ibadah salat berjamaah.',
+        temaIlustrasi: 'masjid'
+      },
+      {
+        id: 'dest-10',
+        nomor: '10',
+        nama: 'Masjid Agung Sunan Ampel',
+        kategori: 'Religi & Ikonik',
+        kecamatan: 'Semampir',
+        ringkasan: 'Kompleks wisata religi bersejarah yang lekat dengan syiar Sunan Ampel dan nuansa kampung budaya.',
+        waktuTerbaik: 'Pagi hari atau sore hingga malam hari',
+        statusTiket: 'Gratis',
+        biaya: 'Gratis masuk kawasan; infak/biaya tambahan opsional',
+        cerita: 'Berdiri sejak abad ke-15, kawasan Sunan Ampel merupakan salah satu pusat wisata religi tertua di Pulau Jawa. Gapura berarsitektur akulturasi, lorong peziarah, serta aroma rempah dan kuliner khas menghadirkan pengalaman budaya yang kental.',
+        tips: 'Perhatikan kepadatan pengunjung saat akhir pekan atau bulan-bulan tertentu dan jaga ketertiban di area ziarah.',
+        temaIlustrasi: 'religi-klasik'
+      },
+      {
+        id: 'dest-11',
+        nomor: '11',
+        nama: 'Klenteng Sanggar Agung',
+        kategori: 'Religi & Ikonik',
+        kecamatan: 'Bulak',
+        ringkasan: 'Klenteng tepi laut di kawasan Kenjeran dengan patung Dewi Kwan Im setinggi sekitar 20 meter menghadap laut.',
+        waktuTerbaik: '08.00 – 11.00 WIB atau 15.30 – 17.30 WIB',
+        statusTiket: 'Bertiket',
+        biaya: 'Tiket masuk kawasan sekitar Rp10.000 – Rp20.000 per orang',
+        cerita: 'Menghadap langsung ke Selat Madura, Klenteng Sanggar Agung menonjolkan detail arsitektur Tionghoa yang berpadu dengan pemandangan pesisir. Patung Dewi Kwan Im dan relief naga di pelatarannya menjadi ciri visual yang mudah dikenali.',
+        tips: 'Hormati umat yang sedang sembahyang dan jaga kebersihan di sekitar area anjungan tepi laut.',
+        temaIlustrasi: 'klenteng'
+      },
+      {
+        id: 'dest-12',
+        nomor: '12',
+        nama: 'Monumen Kapal Selam (Monkasel)',
+        kategori: 'Religi & Ikonik',
+        kecamatan: 'Genteng',
+        ringkasan: 'Kapal selam asli KRI Pasopati 410 yang dijadikan museum di tepi Sungai Kalimas.',
+        waktuTerbaik: '08.30 – 15.30 WIB',
+        statusTiket: 'Bertiket',
+        biaya: 'Tiket masuk sekitar Rp15.000 per orang',
+        cerita: 'KRI Pasopati 410 pernah memperkuat armada TNI Angkatan Laut dan terlibat dalam operasi pembebasan Irian Barat. Kini pengunjung dapat masuk ke dalam lambung kapal selam untuk melihat ruang kendali, torpedo, dan tata ruang awak kapal.',
+        tips: 'Karena lorong dan pintu sekat di dalam kapal selam cukup sempit, disarankan membawa tas kecil saja.',
+        temaIlustrasi: 'kapal-selam'
+      },
+      {
+        id: 'dest-13',
+        nomor: '13',
+        nama: 'Pantai Kenjeran Lama',
+        kategori: 'Hiburan & Pesisir',
+        kecamatan: 'Bulak',
+        ringkasan: 'Destinasi pesisir klasik di utara Surabaya untuk menikmati semilir angin laut, perahu nelayan, dan senja.',
+        waktuTerbaik: '15.30 – 18.00 WIB (menjelang matahari terbenam)',
+        statusTiket: 'Bertiket',
+        biaya: 'Tiket masuk kawasan sekitar Rp15.000 per orang',
+        cerita: 'Pantai Kenjeran Lama menjadi salah satu ruang rekreasi pesisir legendaris bagi warga Surabaya. Pengunjung bisa bersantai di tepi pantai, melihat aktivitas perahu, atau menikmati hidangan laut segar di sekitar kawasan.',
+        tips: 'Datang pada sore hari agar angin laut terasa lebih sejuk dan cahaya senja tampak indah di cakrawala.',
+        temaIlustrasi: 'pantai'
+      },
+      {
+        id: 'dest-14',
+        nomor: '14',
+        nama: 'Kenjeran Park (Kenpark) & Jembatan Suroboyo',
+        kategori: 'Hiburan & Pesisir',
+        kecamatan: 'Bulak',
+        ringkasan: 'Kawasan rekreasi keluarga di pesisir timur berdekatan dengan Jembatan Suroboyo yang ikonik.',
+        waktuTerbaik: '16.00 – 21.00 WIB',
+        statusTiket: 'Bertiket',
+        biaya: 'Bervariasi tergantung wahana/area (mulai Rp15.000-an)',
+        cerita: 'Kawasan pesisir ini memadukan area rekreasi keluarga dengan panorama Jembatan Suroboyo yang melengkung di atas perairan pesisir. Pada sore hingga malam hari, suasananya hidup dengan lampu kota dan angin laut.',
+        tips: 'Periksa jadwal operasional wahana tertentu terlebih dahulu jika datang di luar akhir pekan.',
+        temaIlustrasi: 'jembatan-pesisir'
+      },
+      {
+        id: 'dest-15',
+        nomor: '15',
+        nama: 'Wisata Perahu Kalimas',
+        kategori: 'Hiburan & Pesisir',
+        kecamatan: 'Genteng & Gubeng',
+        ringkasan: 'Menyusuri aliran Sungai Kalimas di pusat kota dengan perahu hias dan lampion warna-warni saat senja.',
+        waktuTerbaik: '15.30 – 20.30 WIB',
+        statusTiket: 'Bertiket',
+        biaya: 'Tiket perahu sekitar Rp10.000 per orang',
+        cerita: 'Sungai Kalimas memiliki peran historis sebagai urat nadi perdagangan Surabaya sejak masa lampau. Kini alirannya ditata dengan taman tepi sungai dan perahu wisata yang memberi cara berbeda menikmati wajah kota dari atas air.',
+        tips: 'Pesan tiket lebih awal pada akhir pekan atau malam hari karena peminat susur sungai cukup ramai.',
+        temaIlustrasi: 'sungai-kalimas'
+      },
+      {
+        id: 'dest-16',
+        nomor: '16',
+        nama: 'Kebun Binatang Surabaya (KBS)',
+        kategori: 'Hiburan & Pesisir',
+        kecamatan: 'Wonokromo',
+        ringkasan: 'Salah satu kebun binatang tertua di Indonesia dengan beragam satwa dan pepohonan teduh di tengah kota.',
+        waktuTerbaik: '08.00 – 11.00 WIB (pagi hari saat satwa aktif)',
+        statusTiket: 'Bertiket',
+        biaya: 'Tiket masuk sekitar Rp15.000 per orang (belum termasuk wahana)',
+        cerita: 'Berdiri sejak tahun 1916, Kebun Binatang Surabaya menjadi destinasi edukasi keluarga yang lekat dengan kenangan lintas generasi. Jalur pejalan kaki di bawah naungan pohon besar memudahkan keluarga berkeliling melihat berbagai koleksi satwa.',
+        tips: 'Datang lebih pagi agar cuaca masih bersahabat dan banyak satwa lebih aktif beraktivitas.',
+        temaIlustrasi: 'satwa-taman'
+      }
+    ];
+
+    /**
+     * Menghasilkan ilustrasi SVG unik per destinasi berdasarkan temaIlustrasi & warna aksen.
+     * Memastikan setiap kartu dan modal memiliki visual artistik khas tanpa ketergantungan gambar eksternal.
+     */
+    function buatIlustrasiSVG(tema, nomor) {
+      const palet = {
+        'monumen': {
+          bg1: '#F8EFE0', bg2: '#E7C79C', utama: '#C2593F', aksen: '#1D6F82', emas: '#E5B454'
+        },
+        'kota-lama': {
+          bg1: '#F6ECE0', bg2: '#DFC5A5', utama: '#A6452E', aksen: '#C9932B', emas: '#F2CA7E'
+        },
+        'kolonial': {
+          bg1: '#F9F4EA', bg2: '#E2D6C1', utama: '#1D6F82', aksen: '#C2593F', emas: '#E5B454'
+        },
+        'museum': {
+          bg1: '#F7EFE2', bg2: '#E6CEAA', utama: '#853421', aksen: '#145564', emas: '#E5B454'
+        },
+        'taman': {
+          bg1: '#EFF6EE', bg2: '#C8E0C6', utama: '#2F6F58', aksen: '#C2593F', emas: '#E5B454'
+        },
+        'bambu': {
+          bg1: '#EDF5EE', bg2: '#BDDAC2', utama: '#245E49', aksen: '#1D6F82', emas: '#F2CA7E'
+        },
+        'danau': {
+          bg1: '#EAF4F5', bg2: '#BFE0E4', utama: '#1D6F82', aksen: '#3B7A5E', emas: '#E5B454'
+        },
+        'mangrove': {
+          bg1: '#EBF5F1', bg2: '#B9DDD1', utama: '#145564', aksen: '#2E7D5B', emas: '#E5B454'
+        },
+        'masjid': {
+          bg1: '#EBF4F6', bg2: '#C3DFE6', utama: '#145564', aksen: '#C9932B', emas: '#F2CA7E'
+        },
+        'religi-klasik': {
+          bg1: '#F8EFE2', bg2: '#E5C69B', utama: '#3B6E5C', aksen: '#C2593F', emas: '#E5B454'
+        },
+        'klenteng': {
+          bg1: '#F9ECE6', bg2: '#EBC2B2', utama: '#C2593F', aksen: '#1D6F82', emas: '#E5B454'
+        },
+        'kapal-selam': {
+          bg1: '#E8F2F5', bg2: '#BDD7E0', utama: '#145564', aksen: '#C2593F', emas: '#E5B454'
+        },
+        'pantai': {
+          bg1: '#FDF3E3', bg2: '#E9C396', utama: '#1D6F82', aksen: '#C2593F', emas: '#E5B454'
+        },
+        'jembatan-pesisir': {
+          bg1: '#E9F3F6', bg2: '#BBDCE6', utama: '#C2593F', aksen: '#145564', emas: '#E5B454'
+        },
+        'sungai-kalimas': {
+          bg1: '#ECF4F6', bg2: '#C2DFE7', utama: '#1D6F82', aksen: '#C9932B', emas: '#C2593F'
+        },
+        'satwa-taman': {
+          bg1: '#F4F3E4', bg2: '#D7D6B2', utama: '#3B6E5C', aksen: '#C2593F', emas: '#E5B454'
+        }
+      };
+
+      const p = palet[tema] || palet['monumen'];
+      const gradId = `grad-${tema}-${nomor}`;
+
+      // Elemen tengah artistik sesuai karakter destinasi
+      let ilustrasiTengah = '';
+      switch (tema) {
+        case 'monumen':
+          ilustrasiTengah = `
+            <rect x="172" y="128" width="56" height="18" rx="4" fill="${p.utama}" />
+            <polygon points="182,128 218,128 208,34 192,34" fill="${p.aksen}" />
+            <polygon points="192,34 208,34 200,14" fill="${p.emas}" />
+            <line x1="187" y1="92" x2="213" y2="92" stroke="${p.emas}" stroke-width="2.5" />
+          `;
+          break;
+        case 'kota-lama':
+        case 'kolonial':
+        case 'museum':
+          ilustrasiTengah = `
+            <rect x="115" y="72" width="170" height="74" rx="6" fill="#FFFFFF" opacity="0.85" />
+            <polygon points="108,72 292,72 200,34" fill="${p.utama}" />
+            <rect x="132" y="90" width="22" height="40" rx="3" fill="${p.aksen}" opacity="0.8" />
+            <rect x="189" y="90" width="22" height="40" rx="3" fill="${p.emas}" opacity="0.85" />
+            <rect x="246" y="90" width="22" height="40" rx="3" fill="${p.aksen}" opacity="0.8" />
+          `;
+          break;
+        case 'taman':
+        case 'satwa-taman':
+          ilustrasiTengah = `
+            <circle cx="155" cy="96" r="30" fill="${p.utama}" opacity="0.88" />
+            <circle cx="205" cy="84" r="38" fill="${p.utama}" />
+            <circle cx="250" cy="102" r="26" fill="${p.aksen}" opacity="0.82" />
+            <rect x="200" y="114" width="10" height="32" rx="3" fill="#6E4730" />
+          `;
+          break;
+        case 'bambu':
+        case 'mangrove':
+          ilustrasiTengah = `
+            <rect x="145" y="34" width="10" height="112" rx="4" fill="${p.utama}" />
+            <rect x="182" y="24" width="12" height="122" rx="4" fill="${p.aksen}" />
+            <rect x="220" y="38" width="10" height="108" rx="4" fill="${p.utama}" />
+            <line x1="142" y1="68" x2="158" y2="68" stroke="${p.emas}" stroke-width="2.5" />
+            <line x1="179" y1="62" x2="197" y2="62" stroke="${p.emas}" stroke-width="2.5" />
+            <line x1="217" y1="78" x2="233" y2="78" stroke="${p.emas}" stroke-width="2.5" />
+          `;
+          break;
+        case 'danau':
+        case 'sungai-kalimas':
+          ilustrasiTengah = `
+            <ellipse cx="200" cy="108" rx="95" ry="26" fill="${p.utama}" opacity="0.85" />
+            <path d="M135 106 Q200 92 265 106" fill="none" stroke="${p.emas}" stroke-width="3" />
+            <polygon points="184,96 214,96 208,104 190,104" fill="${p.aksen}" />
+            <polygon points="199,74 214,93 199,93" fill="#FFFFFF" />
+          `;
+          break;
+        case 'masjid':
+        case 'religi-klasik':
+          ilustrasiTengah = `
+            <path d="M142 144 C142 74, 258 74, 258 144 Z" fill="${p.utama}" />
+            <line x1="200" y1="54" x2="200" y2="82" stroke="${p.emas}" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="200" cy="51" r="4.5" fill="${p.emas}" />
+            <rect x="112" y="66" width="12" height="78" rx="4" fill="${p.aksen}" opacity="0.85" />
+            <rect x="276" y="66" width="12" height="78" rx="4" fill="${p.aksen}" opacity="0.85" />
+          `;
+          break;
+        case 'klenteng':
+          ilustrasiTengah = `
+            <path d="M120 76 Q200 62 280 76 L264 90 L136 90 Z" fill="${p.utama}" />
+            <path d="M142 102 Q200 92 258 102 L246 114 L154 114 Z" fill="${p.aksen}" />
+            <rect x="156" y="114" width="88" height="32" fill="#FFFFFF" opacity="0.82" />
+            <circle cx="200" cy="46" r="10" fill="${p.emas}" />
+          `;
+          break;
+        case 'kapal-selam':
+          ilustrasiTengah = `
+            <rect x="108" y="94" width="184" height="34" rx="17" fill="${p.utama}" />
+            <rect x="176" y="72" width="44" height="24" rx="5" fill="${p.aksen}" />
+            <circle cx="145" cy="111" r="5" fill="${p.emas}" />
+            <circle cx="165" cy="111" r="5" fill="${p.emas}" />
+            <circle cx="235" cy="111" r="5" fill="${p.emas}" />
+          `;
+          break;
+        case 'pantai':
+        case 'jembatan-pesisir':
+          ilustrasiTengah = `
+            <circle cx="275" cy="54" r="24" fill="${p.emas}" opacity="0.85" />
+            <path d="M90 128 Q200 44 310 128" fill="none" stroke="${p.utama}" stroke-width="6" stroke-linecap="round" />
+            <line x1="130" y1="98" x2="130" y2="144" stroke="${p.aksen}" stroke-width="3" />
+            <line x1="270" y1="98" x2="270" y2="144" stroke="${p.aksen}" stroke-width="3" />
+          `;
+          break;
+        default:
+          ilustrasiTengah = `<circle cx="200" cy="95" r="36" fill="${p.utama}" />`;
+      }
+
+      return `
+        <svg viewBox="0 0 400 190" class="w-full h-full object-cover block" role="img" aria-label="Ilustrasi destinasi nomor ${nomor}">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${p.bg1}" />
+              <stop offset="100%" stop-color="${p.bg2}" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="190" fill="url(#${gradId})" />
+          <circle cx="64" cy="42" r="28" fill="${p.emas}" opacity="0.25" />
+          <circle cx="342" cy="148" r="36" fill="${p.aksen}" opacity="0.14" />
+          ${ilustrasiTengah}
+          <rect y="144" width="400" height="46" fill="${p.aksen}" opacity="0.18" />
+          <path d="M0 154 Q50 147 100 154 T200 154 T300 154 T400 154" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.55" />
+        </svg>
+      `;
+    }
+
+    // ==================== STATE APLIKASI ====================
+    const KUNCI_STORAGE = 'jelajah_16_surabaya_itinerary_v1';
+    let kategoriAktif = 'Semua';
+    let kataKunciPencarian = '';
+    let idDestinasiAktifModal = null;
+    let daftarItinerary = muatItineraryDariStorage();
+
+    /**
+     * Memuat daftar ID destinasi dari localStorage secara aman dengan try/catch.
+     */
+    function muatItineraryDariStorage() {
+      try {
+        const tersimpan = localStorage.getItem(KUNCI_STORAGE);
+        if (!tersimpan) return [];
+        const parsed = JSON.parse(tersimpan);
+        if (!Array.isArray(parsed)) return [];
+        // Pastikan hanya ID destinasi yang valid
+        const validIds = new Set(DESTINASI_SURABAYA.map((d) => d.id));
+        return parsed.filter((id) => validIds.has(id));
+      } catch (error) {
+        console.warn('Gagal membaca rencana perjalanan dari penyimpanan lokal:', error);
+        return [];
+      }
+    }
+
+    /**
+     * Menyimpan daftar ID destinasi ke localStorage secara aman.
+     */
+    function simpanItineraryKeStorage() {
+      try {
+        localStorage.setItem(KUNCI_STORAGE, JSON.stringify(daftarItinerary));
+      } catch (error) {
+        console.warn('Gagal menyimpan rencana perjalanan ke penyimpanan lokal:', error);
+      }
+    }
+
+    // ==================== REFERENSI ELEMEN DOM ====================
+    const gridDestinasi = document.getElementById('gridDestinasi');
+    const statusKosong = document.getElementById('statusKosong');
+    const infoJumlahTampil = document.getElementById('infoJumlahTampil');
+    const inputPencarian = document.getElementById('inputPencarian');
+    const tombolHapusCari = document.getElementById('tombolHapusCari');
+    const tombolResetFilter = document.getElementById('tombolResetFilter');
+    const wadahFilterKategori = document.getElementById('wadahFilterKategori');
+
+    // Elemen Badge & Panel Itinerary
+    const badgeJumlahItinerary = document.getElementById('badgeJumlahItinerary');
+    const statRencanaHero = document.getElementById('statRencanaHero');
+    const jumlahItemItinerary = document.getElementById('jumlahItemItinerary');
+    const daftarItemItinerary = document.getElementById('daftarItemItinerary');
+    const backdropItinerary = document.getElementById('backdropItinerary');
+    const panelItinerary = document.getElementById('panelItinerary');
+    const tombolKosongkanItinerary = document.getElementById('tombolKosongkanItinerary');
+    const tombolSalinItinerary = document.getElementById('tombolSalinItinerary');
+    const statusSalinItinerary = document.getElementById('statusSalinItinerary');
+
+    // Elemen Modal Detail
+    const modalDetail = document.getElementById('modalDetail');
+    const ilustrasiModalDetail = document.getElementById('ilustrasiModalDetail');
+    const nomorModalDetail = document.getElementById('nomorModalDetail');
+    const kategoriModalDetail = document.getElementById('kategoriModalDetail');
+    const judulModalDetail = document.getElementById('judulModalDetail');
+    const lokasiModalDetail = document.getElementById('lokasiModalDetail').querySelector('span');
+    const statusTiketModalDetail = document.getElementById('statusTiketModalDetail');
+    const waktuModalDetail = document.getElementById('waktuModalDetail');
+    const biayaModalDetail = document.getElementById('biayaModalDetail');
+    const ceritaModalDetail = document.getElementById('ceritaModalDetail');
+    const tipsModalDetail = document.getElementById('tipsModalDetail');
+    const tombolSimpanItinerary = document.getElementById('tombolSimpanItinerary');
+    const teksTombolSimpan = document.getElementById('teksTombolSimpan');
+    const ikonTombolSimpan = document.getElementById('ikonTombolSimpan');
+
+    // Elemen Toast
+    const toastNotifikasi = document.getElementById('toastNotifikasi');
+    const teksToast = document.getElementById('teksToast');
+    let timerToast = null;
+
+    /**
+     * Menampilkan notifikasi singkat di bagian bawah layar.
+     */
+    function tampilkanToast(pesan) {
+      teksToast.textContent = pesan;
+      toastNotifikasi.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toastNotifikasi.classList.add('opacity-100', 'translate-y-0');
+
+      if (timerToast) clearTimeout(timerToast);
+      timerToast = setTimeout(() => {
+        toastNotifikasi.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toastNotifikasi.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    /**
+     * Mengembalikan gaya badge status tiket (Gratis vs Bertiket).
+     */
+    function kelasBadgeTiket(statusTiket) {
+      if (statusTiket.toLowerCase().includes('gratis')) {
+        return 'bg-emerald-700/12 text-emerald-900 border border-emerald-700/25';
+      }
+      return 'bg-emas-400/25 text-bata-700 border border-emas-500/40';
+    }
+
+    /**
+     * Menyaring destinasi berdasarkan kategori aktif dan kata kunci pencarian.
+     */
+    function dapatkanDestinasiTersaring() {
+      const q = kataKunciPencarian.trim().toLowerCase();
+      return DESTINASI_SURABAYA.filter((item) => {
+        const cocokKategori = kategoriAktif === 'Semua' || item.kategori === kategoriAktif;
+        const cocokPencarian =
+          !q ||
+          item.nama.toLowerCase().includes(q) ||
+          item.kecamatan.toLowerCase().includes(q) ||
+          item.kategori.toLowerCase().includes(q) ||
+          item.ringkasan.toLowerCase().includes(q);
+        return cocokKategori && cocokPencarian;
+      });
+    }
+
+    /**
+     * Merender grid 16 kartu destinasi ke halaman.
+     */
+    function renderGridDestinasi() {
+      const hasil = dapatkanDestinasiTersaring();
+
+      infoJumlahTampil.innerHTML = `Menampilkan <span class="font-bold text-arang">${hasil.length}</span> dari <span class="font-bold text-arang">${DESTINASI_SURABAYA.length}</span> destinasi`;
+
+      if (hasil.length === 0) {
+        gridDestinasi.innerHTML = '';
+        statusKosong.classList.remove('hidden');
+        return;
+      }
+
+      statusKosong.classList.add('hidden');
+
+      gridDestinasi.innerHTML = hasil
+        .map((item) => {
+          const sudahDiRencana = daftarItinerary.includes(item.id);
+          return `
+            <article
+              data-id="${item.id}"
+              tabindex="0"
+              role="button"
+              aria-label="Lihat detail ${item.nama}"
+              class="kartu-destinasi group bg-krem-50 hover:bg-white border border-krem-200 hover:border-bata-400/60 rounded-3xl overflow-hidden shadow-2xs hover:shadow-kartu transition-all duration-200 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-bata-500"
+            >
+              <!-- Bagian Ilustrasi SVG + Nomor Urut + Status Tiket -->
+              <div class="relative h-40 sm:h-44 w-full bg-krem-100 overflow-hidden shrink-0">
+                <div class="w-full h-full group-hover:scale-[1.03] transition-transform duration-300">
+                  ${buatIlustrasiSVG(item.temaIlustrasi, item.nomor)}
+                </div>
+
+                <!-- Nomor Urut 01 - 16 -->
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-arang/85 text-krem-50 font-display font-bold text-xs tracking-wider shadow-xs">
+                  ${item.nomor}
+                </span>
+
+                <!-- Status Tiket -->
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-xs ${kelasBadgeTiket(item.statusTiket)}">
+                  ${item.statusTiket}
+                </span>
+
+                ${
+                  sudahDiRencana
+                    ? `<span class="absolute bottom-2.5 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-laut-600 text-white text-[11px] font-semibold shadow-xs">
+                        <svg class="w-3 h-3 text-emas-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        Di Rencana
+                      </span>`
+                    : ''
+                }
+              </div>
+
+              <!-- Isi Kartu -->
+              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="font-semibold text-bata-700 bg-bata-500/10 px-2.5 py-0.5 rounded-lg">
+                      ${item.kategori}
+                    </span>
+                    <span class="text-abu font-medium truncate">
+                      Kec. ${item.kecamatan}
+                    </span>
+                  </div>
+
+                  <h3 class="font-display font-bold text-base sm:text-[17px] text-arang group-hover:text-bata-700 transition-colors leading-snug">
+                    ${item.nama}
+                  </h3>
+
+                  <p class="text-xs sm:text-sm text-abu line-clamp-2 leading-relaxed">
+                    ${item.ringkasan}
+                  </p>
+                </div>
+
+                <!-- Waktu Terbaik & Petunjuk Detail -->
+                <div class="pt-3 border-t border-krem-200/80 flex items-center justify-between gap-2 text-xs text-abu">
+                  <span class="flex items-center gap-1.5 truncate" title="${item.waktuTerbaik}">
+                    <svg class="w-3.5 h-3.5 text-laut-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <span class="truncate">${item.waktuTerbaik}</span>
+                  </span>
+                  <span class="font-semibold text-bata-600 group-hover:translate-x-0.5 transition-transform shrink-0">
+                    Detail &rarr;
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Pasang event klik & keyboard Enter/Space pada tiap kartu
+      gridDestinasi.querySelectorAll('.kartu-destinasi').forEach((kartu) => {
+        const id = kartu.getAttribute('data-id');
+        kartu.addEventListener('click', () => bukaModalDetail(id));
+        kartu.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            bukaModalDetail(id);
+          }
+        });
+      });
+    }
+
+    /**
+     * Memperbarui tampilan tombol filter kategori aktif.
+     */
+    function perbaruiTampilanFilterKategori() {
+      wadahFilterKategori.querySelectorAll('.tombol-kategori').forEach((btn) => {
+        const kat = btn.getAttribute('data-kategori');
+        if (kat === kategoriAktif) {
+          btn.className = 'tombol-kategori px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-bata-600 text-white shadow-xs transition-all cursor-pointer';
+        } else {
+          btn.className = 'tombol-kategori px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-krem-50 text-abu hover:text-arang border border-krem-300 transition-all cursor-pointer';
+        }
+      });
+    }
+
+    /**
+     * Membuka modal detail untuk destinasi tertentu.
+     */
+    function bukaModalDetail(idDestinasi) {
+      const item = DESTINASI_SURABAYA.find((d) => d.id === idDestinasi);
+      if (!item) return;
+
+      idDestinasiAktifModal = item.id;
+      ilustrasiModalDetail.innerHTML = buatIlustrasiSVG(item.temaIlustrasi, item.nomor);
+      nomorModalDetail.textContent = `#${item.nomor}`;
+      kategoriModalDetail.textContent = item.kategori;
+      judulModalDetail.textContent = item.nama;
+      lokasiModalDetail.textContent = `Kecamatan ${item.kecamatan}, Surabaya`;
+
+      statusTiketModalDetail.textContent = item.statusTiket;
+      statusTiketModalDetail.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold shrink-0 self-start ${kelasBadgeTiket(item.statusTiket)}`;
+
+      waktuModalDetail.textContent = item.waktuTerbaik;
+      biayaModalDetail.textContent = item.biaya;
+      ceritaModalDetail.textContent = item.cerita;
+      tipsModalDetail.textContent = item.tips;
+
+      sinkronkanTombolSimpanModal();
+
+      modalDetail.classList.remove('hidden');
+      modalDetail.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * Menutup modal detail destinasi.
+     */
+    function tutupModalDetail() {
+      modalDetail.classList.add('hidden');
+      modalDetail.classList.remove('flex');
+      idDestinasiAktifModal = null;
+      // Kembalikan scroll jika panel itinerary juga sedang tertutup
+      if (panelItinerary.classList.contains('translate-x-full')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    /**
+     * Menyesuaikan label & ikon tombol simpan di dalam modal detail.
+     */
+    function sinkronkanTombolSimpanModal() {
+      if (!idDestinasiAktifModal) return;
+      const tersimpan = daftarItinerary.includes(idDestinasiAktifModal);
+      if (tersimpan) {
+        teksTombolSimpan.textContent = 'Tersimpan di Rencana Perjalanan';
+        tombolSimpanItinerary.className = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-laut-600 hover:bg-laut-700 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer';
+        ikonTombolSimpan.innerHTML = `<polyline points="20 6 9 17 4 12" />`;
+      } else {
+        teksTombolSimpan.textContent = 'Simpan ke Rencana Perjalanan Saya';
+        tombolSimpanItinerary.className = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-bata-600 hover:bg-bata-700 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer';
+        ikonTombolSimpan.innerHTML = `<line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />`;
+      }
+    }
+
+    /**
+     * Menambah atau menghapus destinasi dari 'Rencana Perjalanan Saya'.
+     */
+    function toggleItinerary(idDestinasi) {
+      const item = DESTINASI_SURABAYA.find((d) => d.id === idDestinasi);
+      if (!item) return;
+
+      const indeks = daftarItinerary.indexOf(idDestinasi);
+      if (indeks > -1) {
+        daftarItinerary.splice(indeks, 1);
+        tampilkanToast(`"${item.nama}" dihapus dari Rencana Perjalanan.`);
+      } else {
+        daftarItinerary.push(idDestinasi);
+        tampilkanToast(`"${item.nama}" ditambahkan ke Rencana Perjalanan.`);
+      }
+
+      simpanItineraryKeStorage();
+      renderPanelItinerary();
+      renderGridDestinasi();
+      sinkronkanTombolSimpanModal();
+    }
+
+    /**
+     * Merender ulang daftar item pada panel 'Rencana Perjalanan Saya' serta badge counter.
+     */
+    function renderPanelItinerary() {
+      const total = daftarItinerary.length;
+      badgeJumlahItinerary.textContent = String(total);
+      statRencanaHero.textContent = String(total);
+      jumlahItemItinerary.textContent = String(total);
+      statusSalinItinerary.textContent = '';
+
+      if (total === 0) {
+        tombolKosongkanItinerary.classList.add('hidden');
+        tombolSalinItinerary.disabled = true;
+        daftarItemItinerary.innerHTML = `
+          <div class="bg-krem-100 border border-dashed border-krem-300 rounded-2xl p-7 text-center space-y-2 mt-2">
+            <div class="w-11 h-11 rounded-2xl bg-laut-600/12 text-laut-600 flex items-center justify-center mx-auto">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <p class="font-display font-bold text-sm text-arang">Belum Ada Destinasi Tersimpan</p>
+            <p class="text-xs text-abu leading-relaxed">
+              Klik salah satu kartu destinasi lalu pilih <strong>Simpan ke Rencana Perjalanan Saya</strong> untuk menyusun rute liburan Anda.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      tombolKosongkanItinerary.classList.remove('hidden');
+      tombolSalinItinerary.disabled = false;
+
+      daftarItemItinerary.innerHTML = daftarItinerary
+        .map((id, urutan) => {
+          const item = DESTINASI_SURABAYA.find((d) => d.id === id);
+          if (!item) return '';
+          return `
+            <div class="bg-krem-100 border border-krem-200 rounded-2xl p-3.5 flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="w-6 h-6 rounded-lg bg-laut-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  ${urutan + 1}
+                </span>
+                <div class="min-w-0">
+                  <button
+                    type="button"
+                    data-buka-detail="${item.id}"
+                    class="font-display font-bold text-sm text-arang hover:text-bata-600 text-left leading-snug transition-colors cursor-pointer"
+                  >
+                    ${item.nama}
+                  </button>
+                  <p class="text-xs text-abu mt-0.5">
+                    Kec. ${item.kecamatan} &bull; <span class="text-laut-700 font-medium">${item.statusTiket}</span>
+                  </p>
+                  <p class="text-[11px] text-abu mt-1">
+                    Waktu terbaik: ${item.waktuTerbaik}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-hapus-id="${item.id}"
+                title="Hapus dari rencana"
+                aria-label="Hapus ${item.nama} dari rencana perjalanan"
+                class="p-2 rounded-xl text-abu hover:text-bata-700 hover:bg-bata-500/10 transition-colors shrink-0 cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                </svg>
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Event hapus per item
+      daftarItemItinerary.querySelectorAll('[data-hapus-id]').forEach((tombol) => {
+        tombol.addEventListener('click', () => {
+          const id = tombol.getAttribute('data-hapus-id');
+          toggleItinerary(id);
+        });
+      });
+
+      // Event klik judul item untuk membuka detailnya
+      daftarItemItinerary.querySelectorAll('[data-buka-detail]').forEach((tombol) => {
+        tombol.addEventListener('click', () => {
+          const id = tombol.getAttribute('data-buka-detail');
+          tutupPanelItinerary();
+          bukaModalDetail(id);
+        });
+      });
+    }
+
+    /**
+     * Membuka panel geser 'Rencana Perjalanan Saya'.
+     */
+    function bukaPanelItinerary() {
+      backdropItinerary.classList.remove('hidden');
+      panelItinerary.classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * Menutup panel geser 'Rencana Perjalanan Saya'.
+     */
+    function tutupPanelItinerary() {
+      panelItinerary.classList.add('translate-x-full');
+      backdropItinerary.classList.add('hidden');
+      if (modalDetail.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    /**
+     * Menyalin ringkasan rencana perjalanan ke clipboard dengan fallback aman.
+     */
+    function salinRingkasanItinerary() {
+      if (daftarItinerary.length === 0) return;
+
+      const baris = [
+        'RENCANA PERJALANAN SURABAYA',
+        '----------------------------',
+        ...daftarItinerary.map((id, idx) => {
+          const item = DESTINASI_SURABAYA.find((d) => d.id === id);
+          if (!item) return '';
+          return `${idx + 1}. ${item.nama} (Kec. ${item.kecamatan}) — ${item.waktuTerbaik} [${item.statusTiket}]`;
+        })
+      ].join('\n');
+
+      try {
+        const areaSementara = document.createElement('textarea');
+        areaSementara.value = baris;
+        areaSementara.setAttribute('readonly', '');
+        areaSementara.style.position = 'absolute';
+        areaSementara.style.left = '-9999px';
+        document.body.appendChild(areaSementara);
+        areaSementara.select();
+        const berhasil = document.execCommand('copy');
+        document.body.removeChild(areaSementara);
+
+        if (berhasil) {
+          statusSalinItinerary.textContent = 'Ringkasan rencana berhasil disalin ke papan klip.';
+          tampilkanToast('Ringkasan rencana perjalanan disalin.');
+        } else {
+          statusSalinItinerary.textContent = 'Tidak dapat menyalin otomatis pada peramban ini.';
+        }
+      } catch (err) {
+        statusSalinItinerary.textContent = 'Salin manual dari daftar di atas.';
+      }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    // Filter kategori
+    wadahFilterKategori.querySelectorAll('.tombol-kategori').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        kategoriAktif = btn.getAttribute('data-kategori');
+        perbaruiTampilanFilterKategori();
+        renderGridDestinasi();
+      });
+    });
+
+    // Pencarian real-time
+    inputPencarian.addEventListener('input', (e) => {
+      kataKunciPencarian = e.target.value;
+      if (kataKunciPencarian.length > 0) {
+        tombolHapusCari.classList.remove('hidden');
+        tombolHapusCari.classList.add('flex');
+      } else {
+        tombolHapusCari.classList.add('hidden');
+        tombolHapusCari.classList.remove('flex');
+      }
+      renderGridDestinasi();
+    });
+
+    // Tombol hapus kata kunci pencarian
+    tombolHapusCari.addEventListener('click', () => {
+      inputPencarian.value = '';
+      kataKunciPencarian = '';
+      tombolHapusCari.classList.add('hidden');
+      tombolHapusCari.classList.remove('flex');
+      renderGridDestinasi();
+      inputPencarian.focus();
+    });
+
+    // Tombol reset filter pada tampilan kosong
+    tombolResetFilter.addEventListener('click', () => {
+      kategoriAktif = 'Semua';
+      kataKunciPencarian = '';
+      inputPencarian.value = '';
+      tombolHapusCari.classList.add('hidden');
+      tombolHapusCari.classList.remove('flex');
+      perbaruiTampilanFilterKategori();
+      renderGridDestinasi();
+    });
+
+    // Kontrol Modal Detail
+    document.getElementById('tombolTutupModal').addEventListener('click', tutupModalDetail);
+    modalDetail.addEventListener('click', (e) => {
+      if (e.target === modalDetail) tutupModalDetail();
+    });
+
+    tombolSimpanItinerary.addEventListener('click', () => {
+      if (idDestinasiAktifModal) {
+        toggleItinerary(idDestinasiAktifModal);
+      }
+    });
+
+    document.getElementById('tombolBukaItineraryDariModal').addEventListener('click', () => {
+      tutupModalDetail();
+      bukaPanelItinerary();
+    });
+
+    // Kontrol Panel Itinerary
+    document.getElementById('tombolBukaItinerary').addEventListener('click', bukaPanelItinerary);
+    document.getElementById('tombolHeroItinerary').addEventListener('click', bukaPanelItinerary);
+    document.getElementById('tombolTutupItinerary').addEventListener('click', tutupPanelItinerary);
+    backdropItinerary.addEventListener('click', tutupPanelItinerary);
+
+    tombolKosongkanItinerary.addEventListener('click', () => {
+      daftarItinerary = [];
+      simpanItineraryKeStorage();
+      renderPanelItinerary();
+      renderGridDestinasi();
+      sinkronkanTombolSimpanModal();
+      tampilkanToast('Semua item rencana perjalanan telah dikosongkan.');
+    });
+
+    tombolSalinItinerary.addEventListener('click', salinRingkasanItinerary);
+
+    // Tutup modal atau panel dengan tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!modalDetail.classList.contains('hidden')) {
+          tutupModalDetail();
+        } else if (!panelItinerary.classList.contains('translate-x-full')) {
+          tutupPanelItinerary();
+        }
+      }
+    });
+
+    // ==================== INISIALISASI AWAL ====================
+    renderGridDestinasi();
+    renderPanelItinerary();
+  </script>
+</body>
+</html>
